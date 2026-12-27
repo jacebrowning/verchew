@@ -307,6 +307,8 @@ def get_version(program, argument=None):
 
 
 def match_version(pattern, output):
+    # Ignore ANSI colors and styles while matching, keeping the displayed output intact.
+    output = re.sub(r"\x1b\[[0-9;:]*m", "", output)
     lines = output.splitlines()
     if not lines:
         return False

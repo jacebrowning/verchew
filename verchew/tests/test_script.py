@@ -221,6 +221,19 @@ def describe_match_version():
         expect(match_version("1.2.3", "")) == False
 
 
+def describe_match_version_with_color():
+    def when_match_with_colored_version():
+        output = "Foobar \x1b[1;32m1.2.3\x1b[0m"
+        expect(match_version("Foobar 1.2", output)) == True
+
+    def when_color_reset_splits_a_number():
+        expect(match_version("1.2", "\x1b[32m1.2\x1b[0m3")) == False
+
+    def when_colored_program_error_contains_the_version():
+        output = "\x1b[31mNo poetry executable found for poetry 1.4.2\x1b[0m"
+        expect(match_version("1.4.2", output)) == False
+
+
 def describe_format():
     @pytest.mark.parametrize(
         "is_tty,supports_utf8,supports_ansi,formatted",
